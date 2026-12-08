@@ -1,7 +1,11 @@
 <script setup>
 //表格
 import DataTable from '@/components/DataTable.vue'
-// 旅行日記主題配色：天空藍 #3a8fb7、玫瑰粉 #ba9393
+import logo from '@/assets/img/logo.svg'
+import glass_candy from '@/assets/img/glass_candy.png'
+import glass_fish from '@/assets/img/glass_fish.png'
+import glass_black from '@/assets/img/glass_black.png'
+
 const skills = [
     { label: 'UI/UX Design', icon: 'bi-vector-pen' },
     { label: 'Wireframing', icon: 'bi-layout-text-window' },
@@ -13,326 +17,296 @@ const skills = [
 </script>
 
 <template>
-    <main class="about-page">
+    <main class="cb-page about">
 
-        <!-- Hero：大照片 + 名字 -->
-        <section class="hero">
-            <div class="hero-img-wrap">
-                <img src="../assets/img/cloud.jpg" alt="profile photo" class="hero-img">
-                <div class="hero-deco"></div>
-            </div>
+        <!-- Hero：大字 + 散落小圖 -->
+        <section class="about-hero">
+            <p class="cb-eyebrow cb-rise">
+                <span>☁ 工藝 × 品味故事</span>
+                <span><CloudParen side="l" />About<CloudParen side="r" /></span>
+            </p>
 
-            <div class="hero-text">
-                <p class="hero-tag">☁ 工藝 × 品味故事</p>
-                <h1 class="hero-name">Cloud<br><span>BOX</span></h1>
-                <p class="hero-desc">
-                    雲端裡的潘朵拉
-                    <br>✦ Curated with intention. Lived in with love.
-                </p>
-            </div>
+            <h1 class="about-type cp-300" aria-label="Pandora in the Cloud">
+                <span class="ln cb-rise" style="--i:1">
+                    <span class="p"><CloudParen side="l" /></span>Pandora
+                    <span class="tile tile--logo" style="--w:1.1;--h:.82"><img :src="logo" alt="Pandora in the Cloud logo"></span>
+                    <span class="p"><CloudParen side="r" /></span>
+                </span>
+                <span class="ln right cb-rise" style="--i:2">
+                    <span class="tile hide-sm" style="--w:.6;--h:.66"><img :src="glass_candy" alt=""></span>
+                    <span class="tile hide-sm" style="--w:.5;--h:.5"><img :src="glass_fish" alt=""></span>
+                    <span class="p"><CloudParen side="l" /></span>in the Cloud<span class="p"><CloudParen side="r" /></span>
+                </span>
+            </h1>
+
+            <p class="about-desc cb-rise" style="--i:3">
+                Pandora in the Cloud
+                <br>✦ Curated with intention. Lived in with love.
+            </p>
         </section>
 
-        <div class="divider"></div>
+        <!-- 關於 -->
+        <section class="about-rows">
+            <article class="about-row cb-rise" style="--i:4">
+                <div class="k">
+                    <span class="no"><CloudParen side="l" />01<CloudParen side="r" /></span>
+                    <h2>About US</h2>
+                </div>
+                <p>
+                    嗨，我們是 Pandora in the Cloud ☁️🎁
+                    <br>古老神話說，那個盒子裡裝著所有人類的苦與福。而我相信真正的工藝品，也有同樣的重量。
+                    <br>它裝著一個工匠的時間、一種瀕臨失傳的技藝、一塊泥土或一根纖維的前世今生。
+                </p>
+            </article>
 
-        <!-- 關於我 -->
-        <section class="about-section container">
-            <div class="about-grid">
-                <div class="about-left">
-                    <h2 class="section-title">About US</h2>
-                    <p>
-                        嗨，我們是 CloudBOX ☁️🎁
-                        <br>古老神話說，那個盒子裡裝著所有人類的苦與福。而我相信真正的工藝品，也有同樣的重量。
-                        <br>它裝著一個工匠的時間、一種瀕臨失傳的技藝、一塊泥土或一根纖維的前世今生。
-                        <br>
-                    </p>
-                    <h2 class="section-title">About Me</h2>
+            <article class="about-row">
+                <div class="k">
+                    <span class="no"><CloudParen side="l" />02<CloudParen side="r" /></span>
+                    <h2>About Me</h2>
+                </div>
+                <div class="about-me">
                     <p>
                         嗨，我是SKY ☁️ 這個網站的製作者
                         <br>一直以來，都很欣賞著那些在一個領域持續耕耘的人們，那種廢寢忘食卻快樂地散發能量的樣子，令我著迷。
                         <br>因此我製作了這樣一個觀看的地方，觀看那些用雙手說話的人，觀看那些在日常器物裡藏著宇宙的作品，也想把這樣的美分享給你。
                     </p>
+                    <figure class="about-me__img">
+                        <img :src="glass_black" alt="">
+                    </figure>
+                </div>
+            </article>
 
-                    <h2 class="section-title">About source</h2>
+            <article class="about-row">
+                <div class="k">
+                    <span class="no"><CloudParen side="l" />03<CloudParen side="r" /></span>
+                    <h2>About source</h2>
+                </div>
+                <div>
                     <p>
                         影像版權屬原創者所有。本站透過Official Instagram Embedding 嵌入，純屬非營利分享，若需調整或移除，請隨時聯繫。
                     </p>
                     <!-- 表格 -->
-                    <DataTable @select="(row) => console.log('選到', row)" />
-                </div>
-
-                <div class="about-right">
-                    <div class="info-list">
-                        <div class="info-row">
-                            <span class="info-label">地點</span>
-                            <span>Taichung, Taiwan</span>
-                        </div>
-                        <div class="info-row">
-                            <span class="info-label">聯繫</span>
-                            <a href="mailto:your@email.com" class="info-link">skyhuschi@email.com</a>
-                        </div>
+                    <div class="about-table">
+                        <DataTable @select="(row) => console.log('選到', row)" />
                     </div>
                 </div>
-            </div>
+            </article>
+
+            <article class="about-row">
+                <div class="k">
+                    <span class="no"><CloudParen side="l" />04<CloudParen side="r" /></span>
+                    <h2>Contact</h2>
+                </div>
+                <dl class="cb-dl about-info">
+                    <dt>地點</dt>
+                    <dd>Taichung, Taiwan</dd>
+                    <dt>聯繫</dt>
+                    <dd><a href="mailto:your@email.com" class="info-link">skyhuschi@email.com</a></dd>
+                </dl>
+            </article>
         </section>
 
     </main>
 </template>
 
 <style scoped>
-/* ===== 全頁底色 ===== */
-.about-page {
-    background: #f8f6f3;
-    min-height: 100vh;
-    font-family: 'Jost', 'Noto Serif TC', sans-serif;
-    font-weight: 300;
-}
-
 /* ===== Hero ===== */
-.hero {
-    display: flex;
-    align-items: center;
-    gap: 100px;
-    padding: 80px 10vw;
-    background: linear-gradient(135deg, #eaf4fb 0%, #f8f6f3 60%);
-    flex-wrap: wrap;
+.about-hero {
+    padding-bottom: clamp(48px, 8vw, 120px);
+    border-bottom: 1px solid var(--line);
 }
 
-.hero-img-wrap {
-    position: relative;
-    flex-shrink: 0;
-}
-
-.hero-img {
-    width: 340px;
-    height: 340px;
-    object-fit: cover;
-    border-radius: 4px;
-    display: block;
-    position: relative;
-    z-index: 1;
-}
-
-
-.hero-tag {
-    font-size: 13px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: #3a8fb7;
-    margin-bottom: 12px;
-    font-family: 'Jost', 'Noto Serif TC', sans-serif;
+.about-type {
+    font-size: clamp(48px, 9.6vw, 136px);
     font-weight: 300;
-}
-
-.hero-name {
-    font-family: 'Playfair Display', 'Noto Serif TC', serif;
-    font-weight: 400;
-    font-size: clamp(2.4rem, 5vw, 4rem);
-    line-height: 1.15;
-    color: #2c2c2c;
-    margin-bottom: 20px;
-}
-
-.hero-name span {
-    color: #ba9393;
-}
-
-.hero-desc {
-    color: #555;
-    line-height: 1.9;
-    font-size: 15px;
-    margin-bottom: 16px;
-    max-width: 380px;
-    font-family: 'Jost', 'Noto Serif TC', sans-serif;
-    font-weight: 300;
-}
-
-
-/* ===== 分隔線 ===== */
-.divider {
-    width: 100px;
-    height: 2px;
-    background: #ba9393;
-    margin: 30px auto;
-    border-radius: 2px;
-}
-
-/* ===== About + Skills ===== */
-.about-section {
-    padding: 0 60px;
-}
-
-.about-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 60px;
-    align-items: start;
-}
-
-@media (max-width: 768px) {
-    .about-grid {
-        grid-template-columns: 1fr;
-        gap: 40px;
-    }
-
-    .hero {
-        padding: 50px 6vw 40px;
-        justify-content: center;
-        text-align: center;
-        flex-direction: column;
-    }
-
-    .hero-desc {
-        margin: 0 auto 32px;
-    }
-
-    .hero-btns {
-        justify-content: center;
-    }
-}
-
-.section-title {
-    font-size: 1.1rem;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: #3a8fb7;
-    font-family: 'Playfair Display', 'Noto Serif TC', serif;
-    font-weight: 400;
-    margin-bottom: 10px;
-}
-
-.about-left p {
-    color: #555;
-    line-height: 1.9;
-    margin-bottom: 30px;
-    font-size: 15px;
-    font-family: 'Jost', 'Noto Serif TC', sans-serif;
-    font-weight: 300;
-}
-
-/* Skills chips */
-.skills-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 32px;
-}
-
-.skill-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: #fff;
-    border: 1px solid #e0d4d4;
-    padding: 8px 16px;
-    border-radius: 100px;
-    font-size: 13px;
-    color: #555;
-    transition: border-color 0.2s, color 0.2s;
-    font-family: 'Jost', sans-serif;
-    font-weight: 300;
-}
-
-.skill-chip:hover {
-    border-color: #ba9393;
-    color: #ba9393;
-}
-
-.skill-chip i {
-    font-size: 14px;
-    color: #3a8fb7;
-}
-
-/* Info list */
-.info-list {
+    letter-spacing: -0.035em;
+    line-height: .98;
+    margin: 0;
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    border-top: 1px solid #e8e0e0;
-    padding: 40px 10px;
+    gap: .06em;
 }
 
-.info-row {
+.about-type .ln {
     display: flex;
-    gap: 20px;
-    font-size: 14px;
-    color: #555;
-    font-family: 'Jost', sans-serif;
-    font-weight: 300;
+    align-items: center;
+    gap: .12em;
+    white-space: nowrap;
 }
 
-.info-label {
-    width: 50px;
-    color: #ba9393;
-    font-family: 'Jost', sans-serif;
-    font-weight: 300;
-    font-size: 13px;
-    flex-shrink: 0;
+.about-type .ln.right {
+    justify-content: flex-end;
 }
 
-.info-link {
-    color: #3a8fb7;
-    text-decoration: none;
-    font-family: 'Jost', sans-serif;
+.about-type .p {
+    font-weight: 200;
 }
 
-.info-link:hover {
-    text-decoration: underline;
-}
-
-/* ===== Photo Strip ===== */
-.photo-strip {
-    padding-bottom: 80px;
-}
-
-.strip-grid {
-    display: flex;
-    gap: 10px;
-    align-items: stretch;
-    height: 360px;
-}
-
-.strip-item {
+/* 圖片磚：尺寸跟字級連動；hover 只在框內放大，不會蓋到字 */
+.tile {
+    display: inline-block;
+    flex: none;
+    width: calc(var(--w) * 1em);
+    height: calc(var(--h) * 1em);
     overflow: hidden;
-    border-radius: 4px;
-    flex: 1;
+    background: var(--soft);
 }
 
-.strip-item img {
+.tile img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.5s ease;
     display: block;
+    transition: transform .8s cubic-bezier(.2, .7, .1, 1);
 }
 
-.strip-item:hover img {
-    transform: scale(1.04);
+.tile:hover img {
+    transform: scale(1.1);
 }
 
-.strip-item.tall {
-    flex: 1.2;
+/* 標誌磚：完整顯示雲朵括號，不裁切 */
+.tile--logo {
+    background: var(--soft);
 }
 
-.strip-col {
+.tile--logo img {
+    object-fit: contain;
+    padding: .1em;
+}
+
+.about-desc {
+    margin: clamp(24px, 3vw, 40px) 0 0;
+    font-size: clamp(17px, 1.6vw, 22px);
+    line-height: 1.7;
+    max-width: 28em;
+}
+
+/* ===== 段落列 ===== */
+.about-row {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 1rem 3rem;
+    padding: clamp(40px, 6vw, 80px) 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.about-row .k {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    flex: 1;
+    gap: .4rem;
 }
 
-.strip-col .strip-item {
-    flex: 1;
+.about-row .no {
+    font-size: 14px;
+    color: var(--mute);
 }
 
-@media (max-width: 576px) {
-    .strip-grid {
-        height: auto;
-        flex-wrap: wrap;
+.about-row h2 {
+    font-size: clamp(28px, 3.4vw, 48px);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    margin: 0;
+}
+
+.about-row p {
+    font-size: clamp(16px, 1.3vw, 19px);
+    line-height: 2;
+    margin: 0;
+    color: #2a2a2a;
+}
+
+.about-me {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 220px;
+    gap: 2.5rem;
+    align-items: start;
+}
+
+.about-me__img {
+    margin: 0;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: var(--soft);
+}
+
+.about-me__img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(1);
+    transition: filter .7s, transform 1s cubic-bezier(.2, .7, .1, 1);
+}
+
+.about-me__img:hover img {
+    filter: none;
+    transform: scale(1.05);
+}
+
+/* 表格（只改外觀） */
+.about-table {
+    margin-top: 2rem;
+    overflow-x: auto;
+}
+
+.about-table :deep(.table) {
+    --bs-table-bg: transparent;
+    margin: 0;
+    font-size: 15px;
+    min-width: 520px;
+}
+
+.about-table :deep(th) {
+    font-weight: 400;
+    color: var(--mute);
+    font-size: 13px;
+}
+
+.about-table :deep(td),
+.about-table :deep(th) {
+    padding: 14px 8px 14px 0;
+    border-color: var(--line);
+}
+
+.about-table :deep(input[type="checkbox"]) {
+    accent-color: #141414;
+}
+
+.about-info {
+    align-self: start;
+}
+
+.info-link {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+    transition: color .3s;
+}
+
+.info-link:hover {
+    color: var(--accent);
+}
+
+/* ===== 響應式 ===== */
+@media (max-width: 767px) {
+    .about-type {
+        font-size: 11vw;
     }
 
-    .strip-item.tall,
-    .strip-col {
-        flex: 1 1 45%;
+    .hide-sm {
+        display: none;
+    }
+
+    .about-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .about-me {
+        grid-template-columns: 1fr;
+    }
+
+    .about-me__img {
+        max-width: 240px;
     }
 }
 </style>

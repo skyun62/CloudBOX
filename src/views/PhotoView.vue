@@ -153,7 +153,7 @@ const deletePhoto = (id) => {
   text-align: center;
   font-size: 14px;
   color: #ba9393;
-  font-family: 'Courier New', monospace;
+  font-family: 'ZevHeiTC-N Web', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
 }
 
 .like-btn {

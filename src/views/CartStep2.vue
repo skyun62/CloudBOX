@@ -23,106 +23,61 @@ function goNext() {
 </script>
 
 <template>
-    <div class="container-fluid p-0 p-md-5 d-flex justify-content-center align-items-center cart-bg">
-        <div class="box bg-white text-dark p-4 mx-auto w-100 d-flex flex-column gap-3">
+    <main class="cb-page">
+        <header class="cb-rise">
+            <p class="cb-eyebrow"><span><CloudParen side="l" />Cart<CloudParen side="r" /></span><span>合作提案</span></p>
+            <h1 class="cb-title cp-300"><span class="p"><CloudParen side="l" /></span>付款與運送<span class="p"><CloudParen side="r" /></span></h1>
+            <CartProgress :currentStep="2" />
+        </header>
 
-            <!-- 進度條 -->
-            <section>
-                <span class="fw-bold fs-5">合作提案</span>
-                <CartProgress :currentStep="2" />
-            </section>
+        <div class="cb-cart" style="margin-top: clamp(32px, 5vw, 64px);">
+            <div class="cb-rise" style="--i:1">
+                <!-- 付款方式 -->
+                <section>
+                    <h2 class="cb-h cp-wrap cp-400">付款方式</h2>
+                    <div class="cb-choices" role="radiogroup" aria-label="付款方式">
+                        <label class="cb-choice">
+                            <input type="radio" name="pay" id="pay1" value="home" v-model="payMethod">
+                            <span class="dot"></span>宅配到府
+                        </label>
+                        <label class="cb-choice">
+                            <input type="radio" name="pay" id="pay2" value="store" v-model="payMethod">
+                            <span class="dot"></span>超商取貨
+                        </label>
+                        <label class="cb-choice">
+                            <input type="radio" name="pay" id="pay3" value="pickup" v-model="payMethod">
+                            <span class="dot"></span>現場自取
+                        </label>
+                    </div>
+                </section>
 
-            <hr>
+                <hr class="cb-rule">
 
-            <!-- 付款方式 -->
-            <section>
-                <span class="fw-bold fs-5">付款方式</span>
-                <div class="mt-2">
-                    <div class="form-check ms-3 py-1 border-bottom">
-                        <input class="form-check-input" type="radio" name="pay" id="pay1" value="home"
-                            v-model="payMethod">
-                        <label class="form-check-label" for="pay1">宅配到府</label>
+                <!-- 運送方式 -->
+                <section>
+                    <h2 class="cb-h cp-wrap cp-400">運送方式</h2>
+                    <div class="cb-choices" role="radiogroup" aria-label="運送方式">
+                        <label class="cb-choice">
+                            <input type="radio" name="delivery" id="del1" value="blackcat" v-model="deliveryMethod">
+                            <span class="dot"></span>黑貓宅配
+                        </label>
+                        <label class="cb-choice">
+                            <input type="radio" name="delivery" id="del2" value="convenience"
+                                v-model="deliveryMethod">
+                            <span class="dot"></span>超商店到店
+                        </label>
                     </div>
-                    <div class="form-check ms-3 py-1 border-bottom">
-                        <input class="form-check-input" type="radio" name="pay" id="pay2" value="store"
-                            v-model="payMethod">
-                        <label class="form-check-label" for="pay2">超商取貨</label>
-                    </div>
-                    <div class="form-check ms-3 py-1">
-                        <input class="form-check-input" type="radio" name="pay" id="pay3" value="pickup"
-                            v-model="payMethod">
-                        <label class="form-check-label" for="pay3">現場自取</label>
-                    </div>
+                </section>
+            </div>
+
+            <!-- 金額摘要 + 按鈕 -->
+            <aside class="cb-cart__aside cb-rise" style="--i:2">
+                <CartSummary :cart="cart" />
+                <div class="cb-cart__actions">
+                    <button class="cb-btn" @click="goNext">下一頁 →</button>
+                    <RouterLink to="/cart/step1" class="cb-btn--ghost">← 上一頁</RouterLink>
                 </div>
-            </section>
-
-            <hr>
-
-            <!-- 運送方式 -->
-            <section>
-                <span class="fw-bold fs-5">運送方式</span>
-                <div class="mt-2">
-                    <div class="form-check ms-3 py-1 border-bottom">
-                        <input class="form-check-input" type="radio" name="delivery" id="del1" value="blackcat"
-                            v-model="deliveryMethod">
-                        <label class="form-check-label" for="del1">黑貓宅配</label>
-                    </div>
-                    <div class="form-check ms-3 py-1">
-                        <input class="form-check-input" type="radio" name="delivery" id="del2" value="convenience"
-                            v-model="deliveryMethod">
-                        <label class="form-check-label" for="del2">超商店到店</label>
-                    </div>
-                </div>
-            </section>
-
-            <hr>
-
-            <!-- 金額摘要 -->
-            <CartSummary :cart="cart" />
-
-            <hr>
-
-            <!-- 按鈕列 -->
-            <section class="d-flex justify-content-between">
-                <RouterLink to="/cart/step1" class="btn-cart-outline p-2">上一頁</RouterLink>
-                <button class="btn-cart-fill p-2" @click="goNext">下一頁</button>
-            </section>
-
+            </aside>
         </div>
-    </div>
+    </main>
 </template>
-
-<style scoped>
-.cart-bg {
-    background-color: #3a8fb7;
-    min-height: 100vh;
-}
-
-.box {
-    max-width: 860px;
-}
-
-.btn-cart-fill {
-    background-color: #3a8fb7;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-}
-
-.btn-cart-fill:hover {
-    background-color: #2f7da0;
-}
-
-.btn-cart-outline {
-    border: 1px solid #3a8fb7;
-    color: #3a8fb7;
-    border-radius: 4px;
-    text-decoration: none;
-    display: inline-block;
-}
-
-.btn-cart-outline:hover {
-    background-color: #eaf4fb;
-}
-</style>

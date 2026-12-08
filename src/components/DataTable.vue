@@ -35,7 +35,7 @@ function onSelect(row) {
         <tbody>
             <tr v-for="row in rows" :key="row.id">
                 <th scope="row">{{ row.id }}</th>
-                <td>{{ row.name }}</td>
+                <td><CloudText :text="row.name" /></td>
                 <td>{{ row.instagram }}</td>
                 <td>
                     <input type="checkbox" checked disabled />

@@ -13,7 +13,25 @@ import MyFooter from './components/MyFooter.vue';
 </template>
 
 <style>
-/* 引入字體已在 index.html 處理 */
+/* 引入字體已在 index.html 處理
+   全站字體：宙黑體 Zev Hei TC（N 版，main.js 引入），白底 */
+
+:root:root {
+  --cb-bg: #ffffff;
+  --cb-ink: #141414;
+  --cb-accent: #ba9393;
+  --bs-font-sans-serif: 'ZevHeiTC-N Web', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  --bs-body-font-family: 'ZevHeiTC-N Web', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  --bs-body-font-weight: 300;
+  --bs-body-bg: #ffffff;
+  --bs-body-color: #141414;
+}
+
+html,
+html body {
+  background: var(--cb-bg);
+  color: var(--cb-ink);
+}
 
 body,
 p,
@@ -23,7 +41,7 @@ a,
 button,
 input,
 label {
-  font-family: 'Jost', 'Noto Serif TC', sans-serif;
+  font-family: 'ZevHeiTC-N Web', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
   font-weight: 300;
 }
 
@@ -39,13 +57,14 @@ h6,
 .fs-2,
 .fs-4,
 .fs-5 {
-  font-family: 'Playfair Display', 'Noto Serif TC', serif;
+  font-family: 'ZevHeiTC-N Web', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
   font-weight: 400;
+  letter-spacing: -0.01em;
 }
 
-:root {
-  --bs-font-sans-serif: 'Jost', 'Noto Serif TC', sans-serif;
-  --bs-body-font-family: 'Jost', 'Noto Serif TC', sans-serif;
-  --bs-body-font-weight: 300;
+::selection {
+  background: var(--cb-ink);
+  color: #fff;
 }
+
 </style>

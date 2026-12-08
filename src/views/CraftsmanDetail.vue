@@ -81,18 +81,6 @@ const heroImgStyle = computed(() => {
 
 <template>
     <div v-if="craftsman" class="page">
-        <!-- NAV -->
-        <nav class="nav">
-            <router-link to="/" class="back">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                    <path d="M19 12H5M5 12l7-7M5 12l7 7" />
-                </svg>
-                返回
-            </router-link>
-            <span class="nav-brand">工藝誌</span>
-            <span class="nav-origin">{{ craftsman.origin }}</span>
-        </nav>
-
         <!-- HERO -->
         <header class="hero">
             <div class="hero-left">
@@ -100,20 +88,20 @@ const heroImgStyle = computed(() => {
                     <!-- ✅ 用 heroImgStyle 動態帶入圖片 -->
                     <div class="hero-img" :style="heroImgStyle"></div>
                     <div class="hero-img-meta">
-                        <span>{{ craftsman.material }}</span>
+                        <span><CloudText :text="craftsman.material" /></span>
                         <span>Born in {{ craftsman.year }}</span>
                     </div>
                 </div>
             </div>
             <div class="hero-right">
                 <p class="hero-index">No.0{{ craftsman.id }}</p>
-                <h1 class="hero-name">{{ craftsman.name }}</h1>
-                <p class="hero-origin">{{ craftsman.origin }}</p>
+                <h1 class="hero-name"><CloudText :text="craftsman.name" /></h1>
+                <p class="hero-origin"><CloudText :text="craftsman.origin" /></p>
                 <div class="tags">
-                    <span v-for="tag in craftsman.tags" :key="tag" class="tag">{{ tag }}</span>
+                    <span v-for="tag in craftsman.tags" :key="tag" class="tag"><CloudText :text="tag" /></span>
                 </div>
                 <div class="hero-rule"></div>
-                <p class="hero-desc">{{ craftsman.description }}</p>
+                <p class="hero-desc"><CloudText :text="craftsman.description" /></p>
                 <div class="stats">
                     <div class="stat">
                         <span class="stat-val">{{ craftsman.works }}</span>
@@ -135,8 +123,8 @@ const heroImgStyle = computed(() => {
         <section class="quote-section">
             <div class="quote-inner">
                 <span class="qmark">"</span>
-                <p class="qtext">{{ craftsman.quote }}</p>
-                <p class="qauthor">— {{ craftsman.name }}</p>
+                <p class="qtext"><CloudText :text="craftsman.quote" /></p>
+                <p class="qauthor">— <CloudText :text="craftsman.name" /></p>
             </div>
         </section>
 
@@ -146,7 +134,7 @@ const heroImgStyle = computed(() => {
                 <span>創作故事</span>
             </div>
             <div class="story-body">
-                <p>{{ craftsman.story }}</p>
+                <p><CloudText :text="craftsman.story" /></p>
             </div>
         </section>
 
@@ -156,7 +144,7 @@ const heroImgStyle = computed(() => {
                 <span>其他作品與特色事跡</span>
             </div>
             <div class="story-body">
-                <p>{{ craftsman.special }}</p>
+                <p><CloudText :text="craftsman.special" /></p>
             </div>
         </section>
     </div>
@@ -179,17 +167,15 @@ const heroImgStyle = computed(() => {
 .page {
     background: #fff;
     color: #111;
-    font-family: 'Georgia', 'Noto Serif TC', serif;
+    font-family: 'ZevHeiTC-N Web', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
     min-height: 100vh;
 }
 
 /* ── NAV ── */
 .nav {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 100;
+    /* 原本是 position: fixed，會蓋住網站主選單；改成排在主選單下方 */
+    position: relative;
+    z-index: 1;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -204,7 +190,7 @@ const heroImgStyle = computed(() => {
     display: flex;
     align-items: center;
     gap: 6px;
-    font-family: 'Helvetica Neue', sans-serif;
+    font-family: 'ZevHeiTC-N Web', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
     font-size: 11px;
     letter-spacing: 0.18em;
     text-transform: uppercase;
@@ -227,7 +213,7 @@ const heroImgStyle = computed(() => {
 }
 
 .nav-origin {
-    font-family: 'Helvetica Neue', sans-serif;
+    font-family: 'ZevHeiTC-N Web', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
     font-size: 11px;
     letter-spacing: 0.15em;
     text-transform: uppercase;
@@ -270,7 +256,7 @@ const heroImgStyle = computed(() => {
 }
 
 .hero-img-meta span {
-    font-family: 'Helvetica Neue', sans-serif;
+    font-family: 'ZevHeiTC-N Web', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
     font-size: 10px;
     letter-spacing: 0.2em;
     text-transform: uppercase;
@@ -290,7 +276,7 @@ const heroImgStyle = computed(() => {
 }
 
 .hero-index {
-    font-family: 'Helvetica Neue', sans-serif;
+    font-family: 'ZevHeiTC-N Web', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
     font-size: 11px;
     letter-spacing: 0.3em;
     color: #ccc;
@@ -306,7 +292,7 @@ const heroImgStyle = computed(() => {
 }
 
 .hero-origin {
-    font-family: 'Helvetica Neue', sans-serif;
+    font-family: 'ZevHeiTC-N Web', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
     font-size: 12px;
     letter-spacing: 0.2em;
     text-transform: uppercase;
@@ -323,7 +309,7 @@ const heroImgStyle = computed(() => {
 }
 
 .tag {
-    font-family: 'Helvetica Neue', sans-serif;
+    font-family: 'ZevHeiTC-N Web', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
     font-size: 11px;
     letter-spacing: 0.08em;
     color: #888;
@@ -375,7 +361,7 @@ const heroImgStyle = computed(() => {
 }
 
 .stat-key {
-    font-family: 'Helvetica Neue', sans-serif;
+    font-family: 'ZevHeiTC-N Web', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
     font-size: 10px;
     letter-spacing: 0.2em;
     text-transform: uppercase;
@@ -415,7 +401,7 @@ const heroImgStyle = computed(() => {
 }
 
 .qauthor {
-    font-family: 'Helvetica Neue', sans-serif;
+    font-family: 'ZevHeiTC-N Web', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
     font-size: 11px;
     letter-spacing: 0.25em;
     text-transform: uppercase;
@@ -434,7 +420,7 @@ const heroImgStyle = computed(() => {
 }
 
 .story-label {
-    font-family: 'Helvetica Neue', sans-serif;
+    font-family: 'ZevHeiTC-N Web', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
     font-size: 11px;
     letter-spacing: 0.3em;
     text-transform: uppercase;
@@ -459,7 +445,7 @@ const heroImgStyle = computed(() => {
     gap: 1.5rem;
     font-size: 14px;
     color: #aaa;
-    font-family: 'Helvetica Neue', sans-serif;
+    font-family: 'ZevHeiTC-N Web', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
 }
 
 .not-found a {

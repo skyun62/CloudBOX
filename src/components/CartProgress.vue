@@ -7,86 +7,101 @@ const steps = ['確認', '付款與運送', '填寫資料', '完成訂單']
 </script>
 
 <template>
-    <div class="progress-pills">
-        <template v-for="(label, index) in steps" :key="index">
-            <!-- Pill -->
-            <div
-                class="pill"
-                :class="{
-                    done: index + 1 < currentStep,
-                    now:  index + 1 === currentStep
-                }"
-            >
-                {{ label }}
-            </div>
-            <!-- 連接線（最後一個後面不加） -->
-            <div
-                v-if="index < steps.length - 1"
-                class="sep"
-                :class="{ done: index + 1 < currentStep }"
-            ></div>
-        </template>
-    </div>
+    <ol class="cb-steps" :style="{ '--done': (currentStep - 1) / (steps.length - 1) }">
+        <li v-for="(label, index) in steps" :key="index" :class="{
+            done: index + 1 < currentStep,
+            now: index + 1 === currentStep
+        }" :aria-current="index + 1 === currentStep ? 'step' : null">
+            <span class="no"><CloudParen side="l" />{{ String(index + 1).padStart(2, '0') }}<CloudParen side="r" /></span>
+            <span class="lb">{{ label }}</span>
+        </li>
+    </ol>
 </template>
 
 <style scoped>
-.progress-pills {
+.cb-steps {
+    --done: 0;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    list-style: none;
+    margin: 0;
+    padding: 0 0 18px;
+}
+
+/* 底線：整條灰線 + 已完成的黑線（進場時長出來） */
+.cb-steps::before,
+.cb-steps::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 2px;
+}
+
+.cb-steps::before {
+    right: 0;
+    background: rgba(20, 20, 20, .1);
+}
+
+.cb-steps::after {
+    width: calc((var(--done) * 75% + 25%));
+    background: #141414;
+    animation: grow 1s cubic-bezier(.2, .7, .1, 1) both;
+    transform-origin: left;
+}
+
+@keyframes grow {
+    from {
+        transform: scaleX(0);
+    }
+}
+
+li {
     display: flex;
-    align-items: center;
-    flex-wrap: nowrap;
-    gap: 0;
-    padding: 16px 0 8px;
-    overflow-x: auto;          /* 手機過窄時可左右捲動，不會擠壞版型 */
-    scrollbar-width: none;
+    flex-direction: column;
+    gap: 4px;
+    color: #a8a8a3;
+    transition: color .3s;
+    min-width: 0;
 }
-.progress-pills::-webkit-scrollbar { display: none; }
 
-.pill {
-    padding: 6px 14px;
-    border-radius: 100px;
-    font-size: 18px;
-    font-weight: bold;
+.no {
+    font-size: 13px;
+}
+
+.lb {
+    font-size: clamp(14px, 1.4vw, 18px);
     white-space: nowrap;
-    flex: 1;
-    border: 1px solid #dce8f0;
-    color: #aaa;
-    background: #fff;
-    transition: background 0.2s, color 0.2s, border-color 0.2s;
-    text-overflow: ellipsis;
-    
-    display: flex;            /* 開啟彈性佈局 */
-    justify-content: center;  /* 水平方向居中 */
-    align-items: center;      /* 垂直方向居中 (預防萬一高度不一) */
-    text-overflow: ellipsis;
     overflow: hidden;
+    text-overflow: ellipsis;
 }
 
-/* 已完成：實心藍 */
-.pill.done {
-    background: #3a8fb7;
-    color: #fff;
-    border-color: #3a8fb7;
+li.done,
+li.now {
+    color: #141414;
 }
 
-/* 目前步驟：白底藍框 */
-.pill.now {
-    background: #fff;
-    color: #3a8fb7;
-    border-color: #3a8fb7;
-    font-weight: 600;
+li.now .lb {
+    font-weight: 500;
 }
 
-/* 連接線 */
-.sep {
-    flex: 1; 
-    max-width: 40px;
-    height: 1px;
-    background: #dce8f0;
-    flex-shrink: 0;
-    transition: background 0.2s;
+li.done .no::after {
+    content: ' ✓';
 }
 
-.sep.done {
-    background: #3a8fb7;
+@media (max-width: 480px) {
+    .lb {
+        white-space: normal;
+        font-size: 13px;
+        line-height: 1.3;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cb-steps::after {
+        animation: none;
+    }
 }
 </style>

@@ -30,7 +30,7 @@ const remove = () => {
       </button>
 
       <button class="delete-btn" @click="remove">刪除</button>
-      <div class="caption">{{ photo.title }}</div>
+      <div class="caption"><CloudText :text="photo.title" /></div>
       <LikeButton />
     </div>
   </div>
@@ -67,7 +67,7 @@ const remove = () => {
   text-align: center;
   font-size: 15px;
   color: #ba9393;
-  font-family: 'Courier New', monospace;
+  font-family: 'ZevHeiTC-N Web', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
 }
 
 .like-btn {
@@ -137,7 +137,7 @@ const remove = () => {
         @click="handleToggleLike" 
       />
 
-      <div class="caption">{{ photo.title || 'Untitled' }}</div>
+      <div class="caption"><CloudText :text="photo.title || 'Untitled'" /></div>
     </div>
   </div>
 </template>
@@ -181,7 +181,7 @@ const remove = () => {
   text-align: center;
   font-size: 16px;
   color: #6d5d5d;
-  font-family: 'Courier New', 'Microsoft JhengHei', monospace;
+  font-family: 'ZevHeiTC-N Web', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
   word-break: break-all;
 }
 

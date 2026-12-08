@@ -36,8 +36,8 @@ function addToCart() {
         <div class="card p-2 hover-scale">
             <img :src="img" class="card-img-top" :alt="smallTitle">
             <div class="card-body">
-                <h5 class="card-title">{{ smallTitle }}</h5>
-                <p class="card-text">{{ description }}</p>
+                <h5 class="card-title"><CloudText :text="smallTitle" /></h5>
+                <p class="card-text"><CloudText :text="description" /></p>
                 <p class="card-text price">$ {{ price }}</p>
                 <button class="shopping-btn" type="button" @click="addToCart">
                     Add to cart <i class="bi bi-bag-plus-fill"></i>

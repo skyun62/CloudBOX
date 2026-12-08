@@ -7,7 +7,7 @@
 
                 <!-- 品牌欄 -->
                 <div>
-                    <div class="footer-brand-name">雲端裡的潘朵拉</div>
+                    <div class="footer-brand-name">Pandora in the Cloud</div>
                     <p class="footer-brand-tagline">
                         只是一個純粹因為喜歡<br>
                         而凝視的人，<br>
@@ -32,8 +32,6 @@
                     <ul class="footer-links">
                         <li><router-link to="/craftsman/1">工藝家介紹</router-link></li>
                         <li><router-link to="/photo">作品圖輯</router-link></li>
-                        <li><a href="#">玻璃工藝</a></li>
-                        <li><a href="#">最新消息</a></li>
                     </ul>
                 </div>
 
@@ -43,8 +41,6 @@
                     <ul class="footer-links">
                         <li><a href="#">我們的故事</a></li>
                         <li><a href="#">合作提案</a></li>
-                        <li><a href="#">聯絡我們</a></li>
-                        <li><a href="#">地圖導覽</a></li>
                     </ul>
                 </div>
 
@@ -63,11 +59,18 @@
 
         <hr class="footer-divider" />
 
+        <div class="footer-wordmark cp-300" aria-hidden="true">
+            <span><CloudParen side="l" /></span>Pandora in the Cloud<span><CloudParen side="r" /></span>
+        </div>
+
         <div class="footer-bottom">
-            <span class="footer-copy">© 2026 skyun_62 · 雲端裡的潘朵拉</span>
+            <div class="footer-copy-wrap">
+                <span class="footer-copy">© 2026 skyun_62 · Pandora in the Cloud</span>
+                <p class="footer-note">本網站的文字介紹參考真實故事改編，不代表工藝家本人或相關單位的立場。</p>
+            </div>
             <div class="footer-bottom-links">
-                <a href="#">隱私政策</a>
-                <a href="#">使用條款</a>
+                <a>隱私政策</a>
+                <a>使用條款</a>
             </div>
         </div>
     </footer>
@@ -76,12 +79,41 @@
 <style scoped>
 .footer-wrap {
     font-family: inherit;
+    background: #141414;
+    color: #fff;
+}
+
+.footer-wordmark {
+    background: #141414;
+    color: #fff;
+    font-size: clamp(26px, 6.6vw, 124px);
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+    padding: 2rem .5em 1.5rem;
+    overflow: hidden;
+}
+
+.footer-wordmark span {
+    font-weight: 200;
+    display: inline-block;
+    transition: transform .6s cubic-bezier(.2, .7, .1, 1);
+}
+
+.footer-wrap:hover .footer-wordmark span:first-child {
+    transform: translateX(-.12em);
+}
+
+.footer-wrap:hover .footer-wordmark span:last-child {
+    transform: translateX(.12em);
 }
 
 .footer-main {
-    background: #f7f3f0;
+    background: #141414;
     padding: 3rem 2rem 2rem;
-    border-top: 0.5px solid #d9cece;
+    border-top: 0.5px solid rgba(255,255,255,.14);
 }
 
 .footer-grid {
@@ -93,16 +125,16 @@
 }
 
 .footer-brand-name {
-    font-size: 15px;
+    font-size: 20px;
     font-weight: 500;
-    color: #3a2e2e;
+    color: #ffffff;
     letter-spacing: 0.08em;
     margin-bottom: 6px;
 }
 
 .footer-brand-tagline {
     font-size: 12px;
-    color: #9a7878;
+    color: rgba(255,255,255,.6);
     line-height: 1.8;
     margin-bottom: 1.2rem;
 }
@@ -116,12 +148,12 @@
     width: 30px;
     height: 30px;
     border-radius: 50%;
-    border: 0.5px solid #c9b5b5;
+    border: 0.5px solid rgba(255,255,255,.3);
     display: flex;
     align-items: center;
     justify-content: center;
     text-decoration: none;
-    color: #9a7878;
+    color: rgba(255,255,255,.6);
     font-size: 12px;
     transition: border-color 0.2s, color 0.2s;
 }
@@ -151,29 +183,29 @@
 }
 
 .footer-links a {
-    font-size: 13px;
-    color: #7a6262;
+    font-size: 15px;
+    color: rgba(255,255,255,.75);
     text-decoration: none;
     transition: color 0.2s;
 }
 
 .footer-links a:hover {
-    color: #3a2e2e;
+    color: #ffffff;
 }
 
 .footer-subscribe-desc {
     font-size: 12px;
-    color: #9a7878;
+    color: rgba(255,255,255,.6);
     line-height: 1.7;
     margin-bottom: 10px;
 }
 
 .footer-subscribe-form {
     display: flex;
-    border: 0.5px solid #c9b5b5;
-    border-radius: 4px;
+    border: 0.5px solid rgba(255,255,255,.3);
+    border-radius: 999px;
     overflow: hidden;
-    max-width: 200px;
+    max-width: 240px;
 }
 
 .footer-subscribe-form input {
@@ -181,35 +213,36 @@
     background: transparent;
     padding: 7px 10px;
     font-size: 12px;
-    color: #3a2e2e;
+    color: #ffffff;
     flex: 1;
     outline: none;
     min-width: 0;
 }
 
 .footer-subscribe-form button {
-    background: #ba9393;
+    background: #ffffff;
     border: none;
     padding: 7px 12px;
     font-size: 11px;
-    color: #fff;
+    color: #141414;
     cursor: pointer;
     letter-spacing: 0.05em;
     transition: background 0.2s;
 }
 
 .footer-subscribe-form button:hover {
-    background: #a07878;
+    background: #ba9393;
+    color: #fff;
 }
 
 .footer-divider {
     border: none;
-    border-top: 0.5px solid #d9cece;
+    border-top: 0.5px solid rgba(255,255,255,.14);
     margin: 0;
 }
 
 .footer-bottom {
-    background: #f7f3f0;
+    background: #141414;
     padding: 0.9rem 2rem;
     display: flex;
     justify-content: space-between;
@@ -218,7 +251,21 @@
 
 .footer-copy {
     font-size: 12px;
-    color: #a08888;
+    color: rgba(255,255,255,.5);
+}
+
+.footer-copy-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.footer-note {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, .5);
+    max-width: 40em;
 }
 
 .footer-bottom-links {
@@ -228,7 +275,7 @@
 
 .footer-bottom-links a {
     font-size: 12px;
-    color: #a08888;
+    color: rgba(255,255,255,.5);
     text-decoration: none;
     transition: color 0.2s;
 }
@@ -240,8 +287,17 @@
 /* 手機版 */
 @media (max-width: 768px) {
     .footer-grid {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 1.5rem;
+    }
+
+    .footer-main {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+    }
+
+    .footer-subscribe-form {
+        max-width: 100%;
     }
 
     .footer-bottom {

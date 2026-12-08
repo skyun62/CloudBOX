@@ -1,0 +1,480 @@
+/* =========================================================
+   CloudBOX 共用頁面樣式（購物車 / About / 文章）
+   白底、黑字、括號標題、細線分隔
+   ========================================================= */
+
+.cb-page {
+    --ink: #141414;
+    --mute: #6e6e6a;
+    --line: rgba(20, 20, 20, .12);
+    --soft: #f4f4f2;
+    --accent: #ba9393;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: clamp(32px, 6vw, 88px) clamp(18px, 4vw, 56px) clamp(64px, 8vw, 120px);
+    color: var(--ink);
+    font-family: 'ZevHeiTC-N Web', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+}
+
+.cb-page * {
+    font-family: inherit;
+}
+
+/* 進場 */
+.cb-rise {
+    animation: cb-rise .9s cubic-bezier(.2, .7, .1, 1) both;
+    animation-delay: calc(var(--i, 0) * 90ms);
+}
+
+@keyframes cb-rise {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* 標題 */
+.cb-eyebrow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem 1.6rem;
+    font-size: 14px;
+    color: var(--mute);
+    margin: 0 0 1rem;
+}
+
+.cb-title {
+    font-size: clamp(36px, 6.4vw, 104px);
+    font-weight: 300;
+    letter-spacing: -0.025em;
+    line-height: 1.04;
+    margin: 0 0 clamp(24px, 4vw, 48px);
+}
+
+.cb-title .p {
+    font-weight: 200;
+}
+
+.cb-h {
+    font-size: clamp(20px, 2vw, 26px);
+    font-weight: 400;
+    margin: 0 0 1.2rem;
+    letter-spacing: -0.01em;
+}
+
+/* .cb-h 的左右括號改由 .cp-wrap（雲朵括號）產生，見 cloud-paren.css */
+
+.cb-rule {
+    border: 0;
+    border-top: 1px solid var(--line);
+    margin: clamp(28px, 4vw, 44px) 0;
+    opacity: 1;
+}
+
+/* 按鈕 */
+.cb-btn,
+.cb-btn--ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5em;
+    padding: .8em 1.6em;
+    border-radius: 999px;
+    font-size: 15px;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid var(--ink);
+    transition: background .3s, color .3s, transform .3s;
+}
+
+.cb-btn {
+    background: var(--ink);
+    color: #fff;
+}
+
+.cb-btn:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.cb-btn--ghost {
+    background: #fff;
+    color: var(--ink);
+}
+
+.cb-btn--ghost:hover {
+    background: var(--ink);
+    color: #fff;
+}
+
+.cb-btn--text {
+    background: none;
+    border: 0;
+    padding: 0;
+    font-size: 14px;
+    color: var(--mute);
+    border-bottom: 1px solid currentColor;
+    cursor: pointer;
+    transition: color .3s;
+}
+
+.cb-btn--text:hover {
+    color: var(--ink);
+}
+
+/* ============== 購物車 ============== */
+.cb-cart {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: clamp(32px, 5vw, 80px);
+    align-items: start;
+}
+
+.cb-cart__aside {
+    position: sticky;
+    top: 96px;
+    border: 1px solid var(--ink);
+    padding: 28px;
+    background: #fff;
+}
+
+.cb-cart__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.cb-cart__actions>* {
+    width: 100%;
+}
+
+.cb-cart__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+}
+
+.cb-empty {
+    padding: 48px 0;
+    text-align: center;
+    color: var(--mute);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+/* 商品列 */
+.cb-item {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr) auto auto auto;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 0;
+    border-top: 1px solid var(--line);
+}
+
+.cb-item:last-child {
+    border-bottom: 1px solid var(--line);
+}
+
+.cb-item__img {
+    width: 96px;
+    height: 120px;
+    object-fit: cover;
+    background: var(--soft);
+    display: block;
+}
+
+.cb-item__name {
+    font-size: 18px;
+    font-weight: 500;
+    margin: 0 0 4px;
+}
+
+.cb-item__desc {
+    font-size: 14px;
+    color: var(--mute);
+    margin: 0;
+    line-height: 1.6;
+}
+
+.cb-item__price {
+    font-size: 16px;
+    min-width: 64px;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.cb-item__x {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background .3s, color .3s, transform .3s;
+}
+
+.cb-item__x:hover {
+    background: var(--ink);
+    color: #fff;
+    transform: rotate(90deg);
+}
+
+.cb-qty {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    height: 38px;
+}
+
+.cb-qty button {
+    width: 36px;
+    height: 100%;
+    border: 0;
+    background: none;
+    font-size: 18px;
+    cursor: pointer;
+    color: var(--ink);
+}
+
+.cb-qty input {
+    width: 32px;
+    border: 0;
+    text-align: center;
+    background: none;
+    font-size: 15px;
+    outline: none;
+}
+
+/* 選項卡（付款 / 運送） */
+.cb-choices {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 12px;
+}
+
+.cb-choice {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 20px;
+    border: 1px solid var(--line);
+    cursor: pointer;
+    font-size: 16px;
+    transition: border-color .3s, background .3s, color .3s;
+}
+
+.cb-choice input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.cb-choice .dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1px solid var(--ink);
+    flex: none;
+    position: relative;
+}
+
+.cb-choice .dot::after {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    background: var(--ink);
+    transform: scale(0);
+    transition: transform .25s cubic-bezier(.2, .9, .2, 1.2);
+}
+
+.cb-choice:hover {
+    border-color: var(--ink);
+}
+
+.cb-choice:has(input:checked) {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: #fff;
+}
+
+.cb-choice:has(input:checked) .dot {
+    border-color: #fff;
+}
+
+.cb-choice:has(input:checked) .dot::after {
+    background: #fff;
+    transform: scale(1);
+}
+
+.cb-choice:has(input:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* 表單 */
+.cb-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 24px;
+}
+
+.cb-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.cb-field--full {
+    grid-column: 1 / -1;
+}
+
+.cb-field label,
+.cb-field .lbl {
+    font-size: 13px;
+    color: var(--mute);
+}
+
+.cb-field input {
+    border: 0;
+    border-bottom: 1px solid var(--ink);
+    background: transparent;
+    padding: 8px 0;
+    font-size: 17px;
+    outline: none;
+    border-radius: 0;
+    transition: border-color .3s;
+}
+
+.cb-field input:focus {
+    border-color: var(--accent);
+}
+
+.cb-field input::placeholder {
+    color: #b5b5b0;
+}
+
+/* 資訊清單 */
+.cb-dl {
+    margin: 0;
+    display: grid;
+    grid-template-columns: 90px 1fr;
+}
+
+.cb-dl dt,
+.cb-dl dd {
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+    margin: 0;
+    font-size: 15px;
+}
+
+.cb-dl dt {
+    color: var(--mute);
+    font-weight: 300;
+}
+
+/* ============== 響應式 ============== */
+@media (max-width: 991px) {
+    .cb-cart {
+        grid-template-columns: 1fr;
+    }
+
+    .cb-cart__aside {
+        position: static;
+    }
+}
+
+@media (max-width: 600px) {
+    .cb-item {
+        grid-template-columns: 80px minmax(0, 1fr) auto;
+        grid-template-areas:
+            'img info x'
+            'img qty price';
+        row-gap: 12px;
+        gap: 12px 16px;
+    }
+
+    .cb-item__img {
+        grid-area: img;
+        width: 80px;
+        height: 100px;
+    }
+
+    .cb-item__info {
+        grid-area: info;
+    }
+
+    .cb-qty {
+        grid-area: qty;
+        justify-self: start;
+    }
+
+    .cb-item__price {
+        grid-area: price;
+    }
+
+    .cb-item__x {
+        grid-area: x;
+        align-self: start;
+    }
+
+    .cb-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .cb-cart__aside {
+        padding: 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cb-rise {
+        animation: none;
+    }
+}
+
+/* 訂單完成頁的商品列（無數量按鈕與刪除鈕） */
+.cb-item--static {
+    grid-template-columns: 96px minmax(0, 1fr) auto auto;
+}
+
+.cb-item__qty {
+    font-size: 15px;
+    color: var(--mute);
+}
+
+@media (max-width: 600px) {
+    .cb-item--static {
+        grid-template-columns: 80px minmax(0, 1fr) auto;
+        grid-template-areas:
+            'img info info'
+            'img qty price';
+    }
+
+    .cb-item__qty {
+        grid-area: qty;
+    }
+}
+
+@media (max-width: 600px) {
+    .cb-field .lbl {
+        display: none;
+    }
+}

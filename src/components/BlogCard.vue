@@ -12,8 +12,8 @@ defineProps({
         <div class="card p-2 hover-scale">
             <img :src="img" class="card-img-top" :alt="smallTitle" style="height: 220px; object-fit: cover;">
             <div class="card-body">
-                <h5 class="card-title">{{ smallTitle }}</h5>
-                <p class="card-text">{{ description }}</p>
+                <h5 class="card-title"><CloudText :text="smallTitle" /></h5>
+                <p class="card-text"><CloudText :text="description" /></p>
                 <router-link :to="`/blog/${id}`" class="btn" style="background-color: #ba9393; color: white;">
                     read more
                 </router-link>

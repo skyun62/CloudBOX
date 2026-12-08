@@ -43,98 +43,56 @@ function clearCart() {
 function goNext() {
     router.push('/cart/step2')
 }
+
+// 價格若不是數字（例如「電洽」）就直接顯示文字，避免出現 NaN
+function lineTotal(item) {
+    return typeof item.price === 'number' ? '$' + item.price * (item.quantity || 1) : item.price
+}
+import { cartItemImg, onCartImgError } from '@/data/cartImage.js'
 </script>
 
 <template>
-    <div class="container-fluid p-0 p-md-5 d-flex justify-content-center align-items-center cart-bg">
-        <div class="box bg-white text-dark p-4 mx-auto w-100 d-flex flex-column gap-3">
+    <main class="cb-page">
+        <header class="cb-rise">
+            <p class="cb-eyebrow"><span><CloudParen side="l" />Cart<CloudParen side="r" /></span><span>合作提案</span></p>
+            <h1 class="cb-title cp-300"><span class="p"><CloudParen side="l" /></span>合作明細<span class="p"><CloudParen side="r" /></span></h1>
+            <CartProgress :currentStep="1" />
+        </header>
 
-            <!-- 標題 + 進度條 -->
-            <section>
-                <span class="fw-bold fs-5">合作提案</span>
-                <CartProgress :currentStep="1" />
-            </section>
-
-            <hr>
-
+        <div class="cb-cart" style="margin-top: clamp(32px, 5vw, 64px);">
             <!-- 合作明細 -->
-            <section>
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <span class="fw-bold fs-5">合作明細</span>
-                    <button class="btn btn-danger btn-sm" @click="clearCart">清空訂單</button>
+            <section class="cb-rise" style="--i:1">
+                <div class="cb-cart__head">
+                    <h2 class="cb-h cp-wrap cp-400">合作明細</h2>
+                    <button class="cb-btn--text" @click="clearCart">清空訂單</button>
                 </div>
 
-                <p v-if="cart.length === 0" class="text-center text-muted">訂單是空的</p>
+                <p v-if="cart.length === 0" class="cb-empty">訂單是空的</p>
 
-                <div v-for="(item, index) in cart" :key="index" class="row align-items-center mb-3 border-bottom pb-3">
-                    <div class="col-2">
-                        <img :src="item.img" class="img-fluid" style="max-width: 80px;">
+                <div v-for="(item, index) in cart" :key="index" class="cb-item">
+                    <img :src="cartItemImg(item)" class="cb-item__img" :alt="item.smallTitle" @error="onCartImgError">
+                    <div class="cb-item__info">
+                        <h3 class="cb-item__name"><CloudText :text="item.smallTitle" /></h3>
+                        <p class="cb-item__desc"><CloudText :text="item.description" /></p>
                     </div>
-                    <div class="col-4">
-                        <h6 class="mb-1">{{ item.smallTitle }}</h6>
-                        <small class="text-muted">{{ item.description }}</small>
+                    <div class="cb-qty">
+                        <button @click="decrease(index)" aria-label="減少">−</button>
+                        <input type="text" :value="item.quantity" readonly aria-label="數量">
+                        <button @click="increase(index)" aria-label="增加">+</button>
                     </div>
-                    <div class="col-3">
-                        <div class="input-group" style="max-width: 130px;">
-                            <button class="btn btn-outline-secondary" @click="decrease(index)">-</button>
-                            <input type="text" class="form-control text-center" :value="item.quantity" readonly>
-                            <button class="btn btn-outline-secondary" @click="increase(index)">+</button>
-                        </div>
-                    </div>
-                    <div class="col-2 text-end">${{ item.price * item.quantity }}</div>
-                    <div class="col-1 text-end">
-                        <button class="btn btn-sm btn-outline-danger" @click="remove(index)">×</button>
-                    </div>
+                    <div class="cb-item__price">{{ lineTotal(item) }}</div>
+                    <button class="cb-item__x" @click="remove(index)" aria-label="移除">×</button>
                 </div>
             </section>
 
-            <!-- 金額摘要 -->
-            <CartSummary :cart="cart" />
-
-            <hr>
-
-            <!-- 按鈕列 -->
-            <section class="d-flex justify-content-between">
-                <RouterLink to="/" class="btn-cart-outline p-2">返回首頁</RouterLink>
-                <button class="btn-cart-fill p-2" @click="goNext">下一頁</button>
-            </section>
-
+            <!-- 金額摘要 + 按鈕 -->
+            <aside class="cb-cart__aside cb-rise" style="--i:2">
+                <CartSummary :cart="cart" />
+                <div class="cb-cart__actions">
+                    <button class="cb-btn" @click="goNext">下一頁 →</button>
+                    <RouterLink to="/" class="cb-btn--ghost">返回首頁</RouterLink>
+                </div>
+            </aside>
         </div>
-    </div>
+    </main>
 </template>
-
-<style scoped>
-.cart-bg {
-    background-color: #3a8fb7;
-    min-height: 100vh;
-}
-
-.box {
-    max-width: 860px;
-}
-
-.btn-cart-fill {
-    background-color: #3a8fb7;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    text-decoration: none;
-}
-
-.btn-cart-fill:hover {
-    background-color: #2f7da0;
-}
-
-.btn-cart-outline {
-    border: 1px solid #3a8fb7;
-    color: #3a8fb7;
-    border-radius: 4px;
-    text-decoration: none;
-    display: inline-block;
-}
-
-.btn-cart-outline:hover {
-    background-color: #eaf4fb;
-}
-</style>

@@ -28,98 +28,52 @@ function goNext() {
 </script>
 
 <template>
-    <div class="container-fluid p-0 p-md-5 d-flex justify-content-center align-items-center cart-bg">
-        <div class="box bg-white text-dark p-4 mx-auto w-100 d-flex flex-column gap-3">
+    <main class="cb-page">
+        <header class="cb-rise">
+            <p class="cb-eyebrow"><span><CloudParen side="l" />Cart<CloudParen side="r" /></span><span>合作提案</span></p>
+            <h1 class="cb-title cp-300"><span class="p"><CloudParen side="l" /></span>寄送資料<span class="p"><CloudParen side="r" /></span></h1>
+            <CartProgress :currentStep="3" />
+        </header>
 
-            <!-- 進度條 -->
-            <section>
-                <span class="fw-bold fs-5">合作提案</span>
-                <CartProgress :currentStep="3" />
-            </section>
-
-            <hr>
-
+        <div class="cb-cart" style="margin-top: clamp(32px, 5vw, 64px);">
             <!-- 寄送資料 -->
-            <section>
-                <span class="fw-bold fs-5">寄送資料</span>
-
-                <div class="mb-3 mt-3">
-                    <label class="form-label">姓名</label>
-                    <input type="text" class="form-control" placeholder="姓名" v-model="form.name">
-                </div>
-                <div class="mb-3">
-                    <label class="form-label">電話</label>
-                    <input type="tel" class="form-control" placeholder="電話" v-model="form.phone">
-                </div>
-                <div class="mb-3">
-                    <label class="form-label">Email</label>
-                    <input type="email" class="form-control" placeholder="Email" v-model="form.email">
-                </div>
-                <div class="mb-3">
-                    <label class="form-label">地址</label>
-                    <div class="row g-2">
-                        <div class="col-6">
-                            <input type="text" class="form-control" placeholder="城市" v-model="form.city">
-                        </div>
-                        <div class="col-6">
-                            <input type="text" class="form-control" placeholder="郵遞區號" v-model="form.zipcode">
-                        </div>
-                        <div class="col-12">
-                            <input type="text" class="form-control" placeholder="地址" v-model="form.address">
-                        </div>
+            <section class="cb-rise" style="--i:1">
+                <h2 class="cb-h cp-wrap cp-400">寄送資料</h2>
+                <div class="cb-fields">
+                    <div class="cb-field">
+                        <label for="f-name">姓名</label>
+                        <input id="f-name" type="text" placeholder="姓名" v-model="form.name">
+                    </div>
+                    <div class="cb-field">
+                        <label for="f-phone">電話</label>
+                        <input id="f-phone" type="tel" placeholder="電話" v-model="form.phone">
+                    </div>
+                    <div class="cb-field cb-field--full">
+                        <label for="f-email">Email</label>
+                        <input id="f-email" type="email" placeholder="Email" v-model="form.email">
+                    </div>
+                    <div class="cb-field">
+                        <label for="f-city">地址</label>
+                        <input id="f-city" type="text" placeholder="城市" v-model="form.city">
+                    </div>
+                    <div class="cb-field">
+                        <span class="lbl">&nbsp;</span>
+                        <input type="text" placeholder="郵遞區號" v-model="form.zipcode" aria-label="郵遞區號">
+                    </div>
+                    <div class="cb-field cb-field--full">
+                        <input type="text" placeholder="地址" v-model="form.address" aria-label="地址">
                     </div>
                 </div>
             </section>
 
-            <hr>
-
-            <!-- 金額摘要 -->
-            <CartSummary :cart="cart" />
-
-            <hr>
-
-            <!-- 按鈕列 -->
-            <section class="d-flex justify-content-between">
-                <RouterLink to="/cart/step2" class="btn-cart-outline p-2">上一頁</RouterLink>
-                <button class="btn-cart-fill p-2" @click="goNext">前往付款</button>
-            </section>
-
+            <!-- 金額摘要 + 按鈕 -->
+            <aside class="cb-cart__aside cb-rise" style="--i:2">
+                <CartSummary :cart="cart" />
+                <div class="cb-cart__actions">
+                    <button class="cb-btn" @click="goNext">前往付款 →</button>
+                    <RouterLink to="/cart/step2" class="cb-btn--ghost">← 上一頁</RouterLink>
+                </div>
+            </aside>
         </div>
-    </div>
+    </main>
 </template>
-
-<style scoped>
-.cart-bg {
-    background-color: #3a8fb7;
-    min-height: 100vh;
-}
-
-.box {
-    max-width: 860px;
-}
-
-.btn-cart-fill {
-    background-color: #3a8fb7;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    padding: 8px 16px;
-}
-
-.btn-cart-fill:hover {
-    background-color: #2f7da0;
-}
-
-.btn-cart-outline {
-    border: 1px solid #3a8fb7;
-    color: #3a8fb7;
-    border-radius: 4px;
-    text-decoration: none;
-    display: inline-block;
-}
-
-.btn-cart-outline:hover {
-    background-color: #eaf4fb;
-}
-</style>

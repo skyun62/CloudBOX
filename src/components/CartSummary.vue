@@ -13,6 +13,9 @@ const props = defineProps({
 
 import { computed } from 'vue'
 
+// 價格若不是數字（例如「電洽」），金額欄改顯示「電洽」而不是 NaN
+const hasQuote = computed(() => props.cart.some(item => typeof item.price !== 'number'))
+
 const totalQty = computed(() =>
     props.cart.reduce((sum, item) => sum + (item.quantity || 1), 0)
 )
@@ -25,22 +28,51 @@ const grandTotal = computed(() =>
 </script>
 
 <template>
-    <section>
-        <div class="row">
-            <div class="col col-10 text-end">數量：</div>
-            <div class="col col-2 text-end">{{ totalQty }}</div>
+    <section class="cb-sum">
+        <div class="r">
+            <span>數量：</span>
+            <span>{{ totalQty }}</span>
         </div>
-        <div class="row">
-            <div class="col col-10 text-end">小計：</div>
-            <div class="col col-2 text-end">${{ subTotal }}</div>
+        <div class="r">
+            <span>小計：</span>
+            <span>{{ hasQuote ? '電洽' : '$' + subTotal }}</span>
         </div>
-        <div class="row">
-            <div class="col col-10 text-end">運費：</div>
-            <div class="col col-2 text-end">${{ shippingFee }}</div>
+        <div class="r">
+            <span>運費：</span>
+            <span>${{ shippingFee }}</span>
         </div>
-        <div class="row fw-bold">
-            <div class="col col-10 text-end">總計：</div>
-            <div class="col col-2 text-end">${{ grandTotal }}</div>
+        <div class="r total">
+            <span>總計：</span>
+            <span>{{ hasQuote ? '電洽' : '$' + grandTotal }}</span>
         </div>
     </section>
 </template>
+
+<style scoped>
+.cb-sum {
+    font-size: 15px;
+}
+
+.r {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(20, 20, 20, .1);
+}
+
+.r span:first-child {
+    color: #6e6e6a;
+}
+
+.total {
+    border-bottom: 0;
+    padding-top: 18px;
+    font-size: 22px;
+    font-weight: 500;
+}
+
+.total span:first-child {
+    color: #141414;
+}
+</style>

@@ -1,0 +1,91 @@
+/* =========================================================
+   Pandora in the Cloud — 雲朵括號系統（自動產生，請勿手動修改 SVG）
+   產生器：tools/gen_cloud_paren.py
+   右括號＝數字 3 的輪廓（兩段外凸圓弧在中間向內收）；左括號＝水平鏡像。
+   線條粗細依宙黑體各字重的筆畫寬度換算。
+   ========================================================= */
+
+:root {
+    --cp-l-200: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 33 100'%3E%3Cpath transform='matrix%28-1 0 0 1 33 0%29' d='M4.88 2.38C15.69 3.38 30.62 15.50 30.62 27.50C30.62 38.50 26.09 46 19.29 50C26.09 54 30.62 61.50 30.62 72.50C30.62 84.50 15.69 96.62 4.88 97.62' fill='none' stroke='%23000' stroke-width='3.56' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    --cp-r-200: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 33 100'%3E%3Cpath d='M4.88 2.38C15.69 3.38 30.62 15.50 30.62 27.50C30.62 38.50 26.09 46 19.29 50C26.09 54 30.62 61.50 30.62 72.50C30.62 84.50 15.69 96.62 4.88 97.62' fill='none' stroke='%23000' stroke-width='3.56' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    --cp-l-300: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 33 100'%3E%3Cpath transform='matrix%28-1 0 0 1 33 0%29' d='M5.98 3.48C15.87 4.48 29.52 15.50 29.52 27.50C29.52 38.50 25.37 46 19.16 50C25.37 54 29.52 61.50 29.52 72.50C29.52 84.50 15.87 95.52 5.98 96.52' fill='none' stroke='%23000' stroke-width='5.77' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    --cp-r-300: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 33 100'%3E%3Cpath d='M5.98 3.48C15.87 4.48 29.52 15.50 29.52 27.50C29.52 38.50 25.37 46 19.16 50C25.37 54 29.52 61.50 29.52 72.50C29.52 84.50 15.87 95.52 5.98 96.52' fill='none' stroke='%23000' stroke-width='5.77' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    --cp-l-400: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 33 100'%3E%3Cpath transform='matrix%28-1 0 0 1 33 0%29' d='M7.43 4.93C16.10 5.93 28.07 15.50 28.07 27.50C28.07 38.50 24.44 46 18.99 50C24.44 54 28.07 61.50 28.07 72.50C28.07 84.50 16.10 94.07 7.43 95.07' fill='none' stroke='%23000' stroke-width='8.65' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    --cp-r-400: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 33 100'%3E%3Cpath d='M7.43 4.93C16.10 5.93 28.07 15.50 28.07 27.50C28.07 38.50 24.44 46 18.99 50C24.44 54 28.07 61.50 28.07 72.50C28.07 84.50 16.10 94.07 7.43 95.07' fill='none' stroke='%23000' stroke-width='8.65' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    --cp-l-450: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 33 100'%3E%3Cpath transform='matrix%28-1 0 0 1 33 0%29' d='M7.91 5.41C16.18 6.41 27.59 15.50 27.59 27.50C27.59 38.50 24.13 46 18.93 50C24.13 54 27.59 61.50 27.59 72.50C27.59 84.50 16.18 93.59 7.91 94.59' fill='none' stroke='%23000' stroke-width='9.61' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    --cp-r-450: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 33 100'%3E%3Cpath d='M7.91 5.41C16.18 6.41 27.59 15.50 27.59 27.50C27.59 38.50 24.13 46 18.93 50C24.13 54 27.59 61.50 27.59 72.50C27.59 84.50 16.18 93.59 7.91 94.59' fill='none' stroke='%23000' stroke-width='9.61' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    --cp-l-500: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 33 100'%3E%3Cpath transform='matrix%28-1 0 0 1 33 0%29' d='M8.53 6.03C16.28 7.03 26.97 15.50 26.97 27.50C26.97 38.50 23.72 46 18.86 50C23.72 54 26.97 61.50 26.97 72.50C26.97 84.50 16.28 92.97 8.53 93.97' fill='none' stroke='%23000' stroke-width='10.86' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    --cp-r-500: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 33 100'%3E%3Cpath d='M8.53 6.03C16.28 7.03 26.97 15.50 26.97 27.50C26.97 38.50 23.72 46 18.86 50C23.72 54 26.97 61.50 26.97 72.50C26.97 84.50 16.28 92.97 8.53 93.97' fill='none' stroke='%23000' stroke-width='10.86' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    --cp-l-700: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 33 100'%3E%3Cpath transform='matrix%28-1 0 0 1 33 0%29' d='M9.93 7.43C16.50 8.43 25.57 15.50 25.57 27.50C25.57 38.50 22.82 46 18.69 50C22.82 54 25.57 61.50 25.57 72.50C25.57 84.50 16.50 91.57 9.93 92.57' fill='none' stroke='%23000' stroke-width='13.65' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    --cp-r-700: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 33 100'%3E%3Cpath d='M9.93 7.43C16.50 8.43 25.57 15.50 25.57 27.50C25.57 38.50 22.82 46 18.69 50C22.82 54 25.57 61.50 25.57 72.50C25.57 84.50 16.50 91.57 9.93 92.57' fill='none' stroke='%23000' stroke-width='13.65' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    /* 預設字重 300（內文）；容器加 .cp-200 / .cp-400 / .cp-450 / .cp-500 / .cp-700 切換 */
+    --cp-l: var(--cp-l-300);
+    --cp-r: var(--cp-r-300);
+}
+
+.cp-200 { --cp-l: var(--cp-l-200); --cp-r: var(--cp-r-200); }
+.cp-300 { --cp-l: var(--cp-l-300); --cp-r: var(--cp-r-300); }
+.cp-400 { --cp-l: var(--cp-l-400); --cp-r: var(--cp-r-400); }
+.cp-450 { --cp-l: var(--cp-l-450); --cp-r: var(--cp-r-450); }
+.cp-500 { --cp-l: var(--cp-l-500); --cp-r: var(--cp-r-500); }
+.cp-700 { --cp-l: var(--cp-l-700); --cp-r: var(--cp-r-700); }
+
+/* ---------- 括號本體（元件 <CloudParen> 與 .cp-wrap 共用） ----------
+   高度 .957em、底部落在基線下 .165em：與宙黑體原本的 ( ) 字框相同，
+   所以會跟著字級與行高自動縮放；左右各留 --cp-gap 的距離，不壓字。 */
+.cp,
+.cp-wrap::before,
+.cp-wrap::after {
+    display: inline-block;
+    flex: none;
+    width: .316em;   /* = .957em × 33/100（viewBox 比例） */
+    height: .957em;
+    vertical-align: -.165em;
+    background-color: currentColor;
+    -webkit-mask: var(--cp-img) center / 100% 100% no-repeat;
+    mask: var(--cp-img) center / 100% 100% no-repeat;
+}
+
+.cp--l,
+.cp-wrap::before {
+    --cp-img: var(--cp-l);
+    margin-inline-start: .04em;
+    margin-inline-end: var(--cp-gap, .12em);
+}
+
+.cp--r,
+.cp-wrap::after {
+    --cp-img: var(--cp-r);
+    margin-inline-start: var(--cp-gap, .12em);
+    margin-inline-end: .04em;
+}
+
+.cp-wrap::before,
+.cp-wrap::after {
+    content: '';
+}
+
+/* 讓螢幕閱讀器與複製文字時仍是一般括號 */
+.cp-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* 括號與相鄰的字不分行 */
+.cp-nw {
+    white-space: nowrap;
+}
+
+@media (forced-colors: active) {
+    .cp,
+    .cp-wrap::before,
+    .cp-wrap::after {
+        background-color: CanvasText;
+    }
+}
+
